@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+/*  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+} */
+
+
+.flex-div {
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* LEFT */
+.nav-left img {
+    cursor: pointer;
+}
+
+.menu-icon {
+    width: 22px;
+    margin-right: 15px;
+}
+
+.logo-icon{
+    font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+   color: hsl(0, 96%, 37%);
+   width: 50px;        /* sets width */
+  height: 50px; 
+}
+.video-call-icon{
+   color: white;
+}
+.notification-icon{
+   color: white;
+}
+
+/* MIDDLE */
+.nav-middle {
+    flex: 1;
+    justify-content: center;
+}
+
+
+.search-icon{
+    cursor: pointer;
+    border-radius: 0 20px 20px 0;
+    border: none;
+    padding: 2px 15px;
+    background: #2c2a2a;
+    color: white;
+
+}
+.search-icon-inner{
+    fill: white;
+   position: center;
+
+
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 40%;
+   border-radius: 20px 0 0 20px;
+       border: none;
+
+
+}
+
+.input-box {
+    width: 100%;
+    padding: 8px 15px;
+    border-radius: 20px 0 0 20px;
+    border: 1px solid #ccc;
+    background: #000;
+    color: white;
+    border: none;
+
+}
+
+
+/* ////////////////////////////////// */
+
+/* RIGHT */
+.nav-right {
+    gap: 15px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;  /* keep all icons to right */
+ 
+
+}
+
+.navbar-profile {
+  position: absolute;
+  top: 50px;          /* pushes it below profile */
+  right: 0;           /* align to right side */
+  width: 150px;
+  background: rgb(184, 182, 182);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.navbar-profile div {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar-profile div:hover {
+  background-color: #f2f2f2;
+}
+
+
+/* ////////////////////////////////// */
+
+
+.notification-icon {
+  position: relative;
+}
+
+.notification-icon::after {
+  content: "3";                /* example count */
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.nav-icon {
+    width: 22px;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+.flex-div {
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    background-color: rgb(104, 102, 102);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* LEFT */
+.nav-left img {
+    cursor: pointer;
+}
+
+.menu-icon {
+    width: 22px;
+    margin-right: 15px;
+    fill: rgb(243, 56, 56);
+}
+
+
+
+/* MIDDLE */
+.nav-middle {
+    flex: 1;
+    justify-content: center;
+}
+
+
+
+/* RIGHT */
+.nav-right {
+    gap: 15px;
+}
+
+.nav-icon {
+    width: 22px;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+.search-icon-mobile {
+    display: none;
+}
+
+
+@media(max-width:300px){
+    .menu-icon{
+        display: none;
+    }
+    
+    .nav-right .user-icon{
+        display: block;
+        width:30px
+    }
+    .logo{
+        width:90px;
+    }
+    .nav-middle .search-box {
+      display: none;
+    }
+    .nav-right .profile-pic{
+        display: none;
+    }  
+    .nav-right .navbar-profile{
+        display: none;
+    }   
+}
+
+@media(max-width:300px){
+    .search-icon-mobile{
+        display: block;
+    }
+}

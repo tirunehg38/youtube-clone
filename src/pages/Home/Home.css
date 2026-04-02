@@ -1,0 +1,49 @@
+.home-page {
+  display: flex;  
+  overflow-x: hidden;  
+  padding: 0px 5px 5px 0; 
+  background: #000;     /* horizontal layout */
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  height: calc(100vh - 50px);
+  position: fixed;
+  top: 50px;
+  left: 0;
+
+  overflow-y: auto;   /* ✅ THIS IS THE FIX */
+}
+
+
+/* Main container (Feed) */
+.container {
+  flex: 1; 
+  margin-left: 240px;     /* leave space for sidebar */
+  padding: 0px;
+  transition: margin-left 0.3s;
+}
+
+/* When sidebar is collapsed */
+.large-container {
+  margin-left: 45px;      /* collapsed sidebar width */
+}
+
+@media(max-width:768px){
+  .large-container .container{
+    padding-left: 5% ; 
+    padding-right: 5%;
+  }
+  .container{
+    margin-left: 5%;
+    padding-top: 5%;
+  }
+ .small-sidebar{
+    padding-left: 5%;
+  }
+
+  .sidebar{
+    display: none;
+  }
+}

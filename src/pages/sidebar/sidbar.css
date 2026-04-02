@@ -1,0 +1,97 @@
+/* Target only the images inside .side-link */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+
+
+.sidebar {
+  background-color: gray;
+  height: calc(100vh - 56px);
+  position: fixed;
+  top: 56px;
+  left: 0;
+
+  width: 240px;          /* MUST be fixed */
+  padding: 20px 12px;    /* REMOVE % padding */
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  transition: width 0.3s ease;
+}
+
+.shortcut-links .side-link{
+     display: flex;
+    align-items: center;       /* vertical center */
+    margin-bottom: 15px;       /* spacing between links */
+    cursor: pointer;
+}
+.subscribed-list .side-link {
+    display: flex;
+    align-items: center;       /* vertical center */
+    margin-bottom: 10px;       /* spacing between links */
+    cursor: pointer;
+                    /* spacing between icon and text */
+}
+
+.sidebar img{
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.sidebar hr{
+    border: 0;
+    height: 1px;
+    background-color: #e0e0e0;
+    width: 65%;
+    background: #000;
+
+}
+.shortcut-links p{
+   
+    font-family: 'Roboto', sans-serif;
+    color: white;
+}
+h3{
+    font-size: 14px;
+    margin: 20px 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    color: black;
+}
+.subscribed-list  p{
+    font-size: 13px;
+    margin: 20px 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: white;
+}
+.sidebar.small-sidebar {
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  background: gray;
+}
+
+.small-sidebar p{
+    display: none;
+}
+.small-sidebar h3{
+    display: none;
+}
+.small-sidebar hr{
+    width: 20px;
+    margin-left: 5px;
+    margin-bottom: 25px;
+    background: #000;
+}
+.side-link {
+  width: 100%;
+}
+.side-link.active img {
+ padding-bottom: 2px;
+ border-bottom: 3px solid red;
+}
+
+
+

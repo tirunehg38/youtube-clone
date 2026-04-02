@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Login from "./Components/Navbar/Login.jsx";
+import Navbar from "./Components/Navbar/Navbar.jsx";
+import Home from "./pages/Home/Home.jsx";
+import Video from "./pages/Video/Video.jsx";
+import Search from "./pages/Search/Search.jsx";
 
-function App() {
+import "./App.css";
+
+const App = () => {
+  const [sidebar, setSidebar] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar setSidebar={setSidebar} />
+
+      
+      <div className="routes">
+        <Routes>
+        <Route path="/" element={<Home sidebar={sidebar} />} />
+        {/* Single video route */}
+        <Route path="/video/:videoId" element={<Video />} />
+        <Route path="/Login" element={<Login />} />
+         <Route path="/search/:query" element={<Search sidebar={sidebar}  />} />   {/* VERY IMPORTANT */}
+      </Routes>
+      </div>
     </div>
   );
-}
+};
 
 export default App;

@@ -1,0 +1,171 @@
+/* =============================== */
+/* SEARCH PAGE LAYOUT */
+/* =============================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+
+.yt-search-layout {
+  display: flex;
+  background: #0f0f0f;
+  min-height: 100vh;
+  color: white;
+}
+
+/* =============================== */
+/* GRID AREA */
+/* =============================== */
+
+.yt-search-grid {
+  flex: 1;
+  margin-left: 240px;
+  padding: 10px;                 /* ❌ no outer spacing */
+  margin-left: 240px;     /* leave space for sidebar */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+  transition: 0.3s;
+}
+
+/* When sidebar collapsed */
+.yt-search-grid-expand {
+  margin-left: 70px;
+}
+
+/* =============================== */
+/* VIDEO CARD */
+/* =============================== */
+
+.yt-video-card {
+  width: 100%;                 /* VERY IMPORTANT */
+  background-color: black;
+  color: gray;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  cursor: pointer;
+}
+.yt-video-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;        /* Perfect YouTube ratio */
+  object-fit: cover;
+  border-radius: 10px;
+}
+/* Thumbnail */
+.yt-video-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5%;          /* ❌ remove spacing look */
+}
+
+/* Text section */
+.yt-video-meta {
+  padding: 8px; 
+  border-radius: 5%;             /* small inner spacing only */
+}
+
+
+
+.yt-video-title {
+  font-size: 0.9rem;
+  margin: 8px 0 4px 0;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: rgb(210, 203, 203);
+  line-height: 1.2;
+  font-weight: 300;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}.yt-video-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.yt-video-channel {
+  font-size: 0.7rem;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: #aaa;
+  font-weight: 300;
+}
+
+.yt-video-date {
+  font-size: 0.7rem;
+  font-family: "Roboto", "Arial", sans-serif;
+  color: white;
+}
+
+
+
+/* ============================= */
+/* Large Laptop (1200px - 1399px) */
+/* ============================= */
+@media (max-width: 1399px) {
+  .yt-search-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+}
+
+
+/* ============================= */
+/* Small Laptop / Tablet Landscape (992px - 1199px) */
+/* ============================= */
+@media (max-width: 1199px) {
+  .yt-search-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+}
+
+
+/* ============================= */
+/* Tablet (768px - 991px) */
+/* ============================= */
+@media (max-width: 991px) {
+  .yt-search-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+}
+
+
+/* ============================= */
+/* Large Mobile (576px - 767px) */
+/* ============================= */
+@media (max-width: 767px) {
+  .yt-search-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 10px;
+    padding: 0 10px;
+  }
+}
+
+
+/* ============================= */
+/* Small Mobile (Below 576px) */
+/* ============================= */
+@media (max-width: 575px) {
+  .yt-search-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 5px;
+  }
+}
+
+
+/* ============================= */
+/* Extra Small Devices (Below 400px) */
+/* ============================= */
+@media (max-width: 400px) {
+  .yt-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
