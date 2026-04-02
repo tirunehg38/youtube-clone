@@ -1,0 +1,61 @@
+/* Page container: centering the content on large screens */
+.video-page {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 2% 0 2%; /* Standard YouTube side padding */
+  width: 100%;
+  max-width: 1700px; /* Prevents layout from getting too wide on huge monitors */
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: hsla(223, 47%, 3%, 0.953); /* Light background to make the white video card pop */
+}
+
+/* LEFT SIDE: Main Video Player & Content */
+.video-left {
+  flex: 1; /* Occupies all available space */
+  min-width: 0; /* Prevents flex items from overflowing */
+}
+
+/* RIGHT SIDE: Recommended Sidebar */
+.video-right {
+  width: 400px; /* Standard fixed width for modern YouTube sidebar */
+  flex-shrink: 0; /* Prevents sidebar from squishing */
+}
+
+/* Sticky behavior: Sidebar moves with the user until bottom */
+.video-right {
+  align-self: flex-start;
+  position: sticky;
+  top: 24px;
+}
+
+/* Tablet / Medium Screens */
+@media (max-width: 1200px) {
+  .video-right {
+    width: 350px; /* Slightly narrower sidebar for laptops */
+  }
+}
+
+/* Responsive: Switch to single column (Mobile & Tablet) */
+@media (max-width: 900px) {
+  .video-page {
+    flex-direction: column;
+    padding: 0; /* Zero padding on mobile like the real app */
+    gap: 0;
+  }
+  .video-left, 
+  .video-right {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .video-left {
+    padding: 0; /* Full width video on mobile */
+  }
+
+  .video-right {
+    padding: 15px; /* Add padding back to the sidebar items on mobile */
+    position: static; /* Remove sticky on mobile */
+  }
+}
