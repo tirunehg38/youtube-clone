@@ -1,0 +1,90 @@
+/* Container */
+.auth-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px 25px;
+  background-color: #3b3b8f;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-family: 'Lora', serif;
+}
+
+/* Heading */
+.auth-container h2 {
+  margin-bottom: 25px;
+  color: hsl(0, 96%, 37%);
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: hsl(0, 96%, 37%);
+}
+
+/* Submit Button */
+.submit-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: hsl(0, 96%, 37%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: hsl(0, 90%, 30%);
+}
+
+/* Toggle Button */
+.toggle-btn {
+  margin-top: 15px;
+  background: none;
+  border: none;
+  color: hsl(0, 96%, 37%);
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: hsl(0, 80%, 30%);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-container {
+    margin: 30px 20px;
+    padding: 25px 20px;
+  }
+}

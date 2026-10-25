@@ -1,0 +1,53 @@
+.play-video { min-width: 0; padding: 12px; background: #0f0f0f; color: #f1f1f1; font-family: Roboto, Arial, sans-serif; }
+.video-wrapper { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.video-wrapper iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.watch-title { font-size: 21px; line-height: 1.4; margin: 16px 0 12px; overflow-wrap: anywhere; }
+.video-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.video-meta { color: #aaa; font-size: 13px; line-height: 1.5; }
+.action-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.action-icons button, .comment-form button { background: #292929; color: #f1f1f1; border: 1px solid #444; border-radius: 24px; padding: 10px 16px; min-height: 44px; cursor: pointer; font-size: 14px; }
+.action-icons button span { margin-left: 6px; }
+.action-icons button[aria-pressed="true"] { background: #245780; border-color: #3ea6ff; }
+.play-video button:disabled { opacity: .55; cursor: default; }
+.play-video button:focus-visible, .play-video a:focus-visible, .play-video summary:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 3px; }
+.publisher { display: flex; align-items: center; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+.publisher-info { flex: 1; min-width: 100px; overflow-wrap: anywhere; }
+.publisher-info h2 { font-size: 16px; margin: 0 0 5px; color: #f1f1f1; }
+.publisher-info p { font-size: 12px; color: #aaa; }
+.subscribe-btn { background: #f1f1f1; color: #0f0f0f; border: 0; border-radius: 24px; padding: 12px 18px; min-height: 44px; cursor: pointer; font-weight: 600; }
+.subscribe-btn[aria-pressed="true"] { background: #333; color: #eee; }
+.video-description { margin: 20px 0; padding: 16px; background: #242424; border-radius: 12px; }
+.video-description summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.video-description p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; margin-top: 12px; }
+.video-comments { margin-top: 24px; border-top: 1px solid #333; padding-top: 20px; }
+.video-comments h2 { font-size: 18px; margin-bottom: 16px; }
+.comment-form { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 24px; }
+.comment-form label { font-size: 14px; }
+.comment-form textarea { width: 100%; min-height: 90px; resize: vertical; border: 1px solid #555; border-radius: 8px; background: #171717; color: #fff; padding: 12px; font-size: 16px; }
+.comment-form textarea:focus { outline: 2px solid #3ea6ff; }
+.comment-form > div { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.comment-form > div span { font-size: 12px; color: #aaa; }
+.comment-form button { background: #3ea6ff; color: #000; }
+.comment { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0; }
+.comment > div:last-child { min-width: 0; flex: 1; }
+.comment h3 { color: #f1f1f1; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.comment h3 span { font-weight: normal; font-size: 12px; color: #aaa; margin-left: 6px; }
+.comment p { font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+.comment-delete { border: 0; background: transparent; color: #3ea6ff; cursor: pointer; padding: 10px 0; min-height: 44px; }
+.video-message { padding: 12px; background: #242424; border-radius: 8px; font-size: 14px; line-height: 1.5; margin: 12px 0; }
+.video-message.error { color: #ffb4ab; }
+.video-message a { color: #3ea6ff; text-decoration: underline; }
+@media (max-width: 600px) {
+  .play-video { padding: 10px; }
+  .watch-title { font-size: 18px; }
+  .video-wrapper iframe { border-radius: 0; }
+  .video-wrapper { width: calc(100% + 20px); margin-left: -10px; }
+  .action-icons { gap: 6px; }
+  .action-icons button { padding: 10px 12px; }
+}
+.video-wrapper video { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; }
+@media (max-width: 600px) { .video-wrapper video { border-radius: 0; } }
+
+.action-icons button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.action-icons button .MuiSvgIcon-root { font-size: 20px; flex-shrink: 0; }
+.action-icons button span { margin-left: 0; }

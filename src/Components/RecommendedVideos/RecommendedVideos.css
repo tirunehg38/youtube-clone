@@ -1,0 +1,458 @@
+/* ==========================================================================
+   YouTube Clone - Recommended / Related Videos Component Styling
+   Supports both 'sidebar' (PlayVideo page) & 'feed' (Home page) layouts
+   ========================================================================== */
+
+:root {
+  --yt-card-bg: #0f0f0f;
+  --yt-text-primary: #f1f1f1;
+  --yt-text-secondary: #aaaaaa;
+  --yt-text-hover: #ffffff;
+  --yt-badge-bg: rgba(0, 0, 0, 0.85);
+  --yt-hover-overlay: rgba(255, 255, 255, 0.08);
+  --yt-red: #cc0000;
+  --yt-blue: #3ea6ff;
+  --yt-shimmer-base: #1f1f1f;
+  --yt-shimmer-highlight: #2f2f2f;
+}
+
+.yt-recs-container {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--yt-text-primary);
+}
+
+/* ==========================================================================
+   Quota Warning / Offline Notice Banner
+   ========================================================================== */
+.yt-recs-quota-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: rgba(255, 171, 0, 0.12);
+  border: 1px solid rgba(255, 171, 0, 0.4);
+  color: #ffc107;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.yt-quota-badge {
+  background-color: #ffc107;
+  color: #121212;
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.yt-recs-retry-btn {
+  background: transparent;
+  border: 1px solid #ffc107;
+  color: #ffc107;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.yt-recs-retry-btn:hover {
+  background: rgba(255, 193, 7, 0.2);
+}
+
+/* Error State Container */
+.yt-recs-error-container {
+  text-align: center;
+  padding: 30px 16px;
+  background-color: #161616;
+  border-radius: 10px;
+  border: 1px solid #282828;
+  color: var(--yt-text-secondary);
+}
+
+.yt-recs-error-container h4 {
+  color: var(--yt-text-primary);
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+/* Common Duration Badge */
+.yt-duration-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background-color: var(--yt-badge-bg);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 4px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   VIEWING CONTEXT 1: Sidebar Recommendations (PlayVideo Page)
+   Vertical stacked horizontal cards: Thumbnail on LEFT, info on RIGHT
+   ========================================================================== */
+.yt-recs-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.yt-sidebar-card {
+  display: flex;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.yt-sidebar-card:hover {
+  background-color: var(--yt-hover-overlay);
+}
+
+/* Left thumbnail */
+.yt-sidebar-thumb-wrapper {
+  position: relative;
+  width: 168px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #272727;
+}
+
+.yt-sidebar-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.yt-sidebar-card:hover .yt-sidebar-thumb {
+  transform: scale(1.03);
+}
+
+/* Right text info */
+.yt-sidebar-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0; /* allows text truncation */
+  flex: 1;
+}
+
+.yt-sidebar-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--yt-text-primary);
+  margin: 0 0 4px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.yt-sidebar-channel {
+  font-size: 12px;
+  color: var(--yt-text-secondary);
+  margin: 0 0 3px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.yt-sidebar-card:hover .yt-sidebar-channel {
+  color: var(--yt-text-hover);
+}
+
+.yt-sidebar-meta {
+  font-size: 11.5px;
+  color: var(--yt-text-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   VIEWING CONTEXT 2: Main Feed Recommendations (Home Page)
+   Fully responsive grid layout: 1 col (mobile), 2 col (tablet), 3-4 col (desktop)
+   ========================================================================== */
+.yt-recs-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.yt-feed-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: transform 0.18s ease;
+}
+
+.yt-feed-card:hover {
+  transform: translateY(-2px);
+}
+
+.yt-feed-thumb-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #272727;
+}
+
+.yt-feed-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.yt-feed-card:hover .yt-feed-thumb {
+  transform: scale(1.03);
+}
+
+.yt-feed-info-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.yt-feed-channel-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #333333;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-feed-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.yt-feed-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--yt-text-primary);
+  margin: 0 0 5px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.yt-feed-channel {
+  font-size: 13px;
+  color: var(--yt-text-secondary);
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-feed-card:hover .yt-feed-channel {
+  color: var(--yt-text-hover);
+}
+
+.yt-feed-meta {
+  font-size: 12px;
+  color: var(--yt-text-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   LOADING SKELETONS (Shimmer Cards)
+   ========================================================================== */
+.yt-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--yt-shimmer-base) 0%,
+    var(--yt-shimmer-highlight) 50%,
+    var(--yt-shimmer-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: yt-shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes yt-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Sidebar Skeleton Card */
+.yt-sidebar-skeleton-card {
+  display: flex;
+  gap: 12px;
+  padding: 4px;
+}
+
+.yt-sidebar-skeleton-thumb {
+  width: 168px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.yt-sidebar-skeleton-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.yt-skeleton-line {
+  height: 12px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.yt-skeleton-line.short {
+  width: 60%;
+}
+
+.yt-skeleton-line.tiny {
+  width: 40%;
+}
+
+/* Feed Skeleton Card */
+.yt-feed-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yt-feed-skeleton-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+.yt-feed-skeleton-info {
+  display: flex;
+  gap: 12px;
+}
+
+.yt-feed-skeleton-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.yt-feed-skeleton-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   RESPONSIVE QUERIES
+   ========================================================================== */
+
+/* Main Feed Responsive Grid Breakpoints */
+@media (min-width: 1200px) {
+  .yt-recs-feed-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 16px;
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 860px) {
+  .yt-recs-feed-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 14px;
+  }
+}
+
+@media (max-width: 859px) and (min-width: 580px) {
+  .yt-recs-feed-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+}
+
+@media (max-width: 579px) {
+  .yt-recs-feed-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Sidebar Responsive Tweaks */
+@media (max-width: 900px) {
+  .yt-sidebar-thumb-wrapper {
+    width: 130px;
+  }
+  
+  .yt-sidebar-title {
+    font-size: 13px;
+  }
+  
+  .yt-sidebar-channel,
+  .yt-sidebar-meta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .yt-sidebar-thumb-wrapper {
+    width: 115px;
+  }
+}
+
+.yt-sidebar-thumb, .yt-feed-thumb { border-radius: 0; margin: 0; }
+.yt-feed-channel-avatar { margin: 0; }
+.yt-recs-feed-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.yt-sidebar-meta { flex-wrap: wrap; white-space: normal; }
+@media (max-width: 380px) { .yt-sidebar-thumb-wrapper { width: 42%; } .yt-sidebar-card { gap: 8px; } }
+@media (max-width: 600px) { .yt-recs-quota-banner { flex-wrap: wrap; } }

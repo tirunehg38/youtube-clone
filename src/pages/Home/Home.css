@@ -1,0 +1,4 @@
+.home-page { display: flex; background: #0f0f0f; }
+.container { flex: 1; min-width: 0; margin-left: 240px; padding: 16px; transition: margin-left .2s; }
+.container.large-container { margin-left: 64px; }
+@media (max-width: 768px) { .container, .container.large-container { margin-left: 0; width: 100%; padding: 12px; } }

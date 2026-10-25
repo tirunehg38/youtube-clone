@@ -1,0 +1,487 @@
+/* =========================================================
+   YouTube Clone - UserMenu & Profile Edit Modal Styles
+   ========================================================= */
+
+:root {
+  --yt-menu-bg: #282828;
+  --yt-menu-border: rgba(255, 255, 255, 0.1);
+  --yt-menu-hover: rgba(255, 255, 255, 0.1);
+  --yt-menu-divider: rgba(255, 255, 255, 0.12);
+  --yt-text-main: #f1f1f1;
+  --yt-text-sub: #aaaaaa;
+  --yt-blue: #3ea6ff;
+  --yt-red: #cc0000;
+  --yt-success: #2ba640;
+}
+
+/* UserMenu Container */
+.yt-usermenu-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Logged Out: YouTube Style Sign In Button */
+.yt-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--yt-blue);
+  border: 1px solid var(--yt-blue);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+
+.yt-signin-btn:hover {
+  background-color: rgba(62, 166, 255, 0.15);
+}
+
+.yt-signin-icon {
+  font-size: 20px !important;
+}
+
+/* Logged In: Avatar Trigger */
+.yt-avatar-trigger-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  outline: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.yt-avatar-trigger-btn:hover {
+  box-shadow: 0 0 0 2px var(--yt-blue);
+}
+
+.yt-avatar-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #383838;
+  display: block;
+}
+
+/* Dropdown Menu Popup */
+.yt-usermenu-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 290px;
+  background-color: var(--yt-menu-bg);
+  border: 1px solid var(--yt-menu-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: yt-dropdown-in 0.18s ease-out;
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--yt-text-main);
+}
+
+@keyframes yt-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown User Header */
+.yt-dropdown-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.yt-dropdown-header-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-dropdown-header-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.yt-dropdown-user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--yt-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-dropdown-user-handle {
+  font-size: 12.5px;
+  color: var(--yt-text-sub);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-dropdown-view-channel {
+  font-size: 12.5px;
+  color: var(--yt-blue);
+  margin-top: 6px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.yt-dropdown-view-channel:hover {
+  text-decoration: underline;
+}
+
+/* Dropdown Divider */
+.yt-dropdown-divider {
+  height: 1px;
+  background-color: var(--yt-menu-divider);
+  margin: 4px 0;
+}
+
+/* Dropdown Menu Item */
+.yt-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 18px;
+  background: none;
+  border: none;
+  color: var(--yt-text-main);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.yt-dropdown-item:hover {
+  background-color: var(--yt-menu-hover);
+}
+
+.yt-dropdown-item-icon {
+  font-size: 20px !important;
+  color: var(--yt-text-main);
+  flex-shrink: 0;
+}
+
+.yt-dropdown-footer {
+  padding: 10px 18px;
+  font-size: 11px;
+  color: #717171;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   Profile Edit Modal (YouTube Studio Aesthetic)
+   ========================================================= */
+
+.profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.profile-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: #212121;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: profile-modal-pop 0.22s ease-out;
+  color: var(--yt-text-main);
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+@keyframes profile-modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.profile-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #333;
+}
+
+.profile-modal-header h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+  color: #ffffff;
+}
+
+.profile-modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--yt-text-sub);
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.profile-modal-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.profile-modal-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+/* Avatar Preview & Upload Area */
+.profile-modal-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.profile-modal-avatar-preview {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 3px solid var(--yt-red);
+  background-color: #272727;
+  overflow: hidden;
+}
+
+.profile-modal-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.profile-file-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #2c2c2c;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #444;
+  width: fit-content;
+  transition: background-color 0.2s;
+}
+
+.profile-file-upload-btn:hover {
+  background-color: #383838;
+}
+
+.profile-avatar-presets-label {
+  font-size: 12px;
+  color: var(--yt-text-sub);
+  margin-top: 4px;
+}
+
+.profile-presets-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-preset-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.profile-preset-thumb:hover {
+  transform: scale(1.1);
+}
+
+.profile-preset-thumb.active {
+  border-color: var(--yt-blue);
+  box-shadow: 0 0 0 2px var(--yt-blue);
+}
+
+.profile-preset-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Modal Form Fields */
+.profile-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-modal-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--yt-text-sub);
+}
+
+.profile-modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #121212;
+  border: 1px solid #3f3f3f;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.profile-modal-input:focus {
+  border-color: var(--yt-blue);
+}
+
+.profile-field-hint {
+  font-size: 11.5px;
+  color: #717171;
+}
+
+/* Modal Footer Actions */
+.profile-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #333;
+  background-color: #1b1b1b;
+}
+
+.profile-modal-cancel-btn {
+  background: transparent;
+  color: var(--yt-text-main);
+  border: none;
+  border-radius: 20px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.profile-modal-cancel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-modal-save-btn {
+  background-color: var(--yt-blue);
+  color: #0f0f0f;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s;
+}
+
+.profile-modal-save-btn:hover:not(:disabled) {
+  background-color: var(--yt-blue-hover);
+}
+
+.profile-modal-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-modal-toast {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: rgba(43, 166, 64, 0.15);
+  border: 1px solid var(--yt-success);
+  color: #5bd470;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yt-usermenu-dropdown { max-width: calc(100vw - 20px); }
+.profile-modal-card { max-height: calc(100dvh - 32px); }
+.profile-modal-body { min-height: 0; }
+@media (max-width: 420px) { .profile-modal-avatar-section { flex-wrap: wrap; } .profile-modal-header, .profile-modal-body, .profile-modal-footer { padding: 16px; } }

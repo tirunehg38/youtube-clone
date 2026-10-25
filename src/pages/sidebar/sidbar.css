@@ -1,0 +1,22 @@
+.sidebar { background: #181818; color: #f1f1f1; position: fixed; top: 64px; left: 0; width: 240px; height: calc(100dvh - 64px); padding: 16px 12px; overflow-y: auto; z-index: 110; transition: width .2s, transform .2s; }
+.sidebar .side-link { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 44px; padding: 10px 8px; border-radius: 8px; color: #f1f1f1; }
+.sidebar .side-link:hover, .sidebar .side-link.active { background: #333; }
+.sidebar .side-link:focus-visible { outline: 2px solid #3ea6ff; }
+.sidebar img { width: 24px; height: 24px; margin: 0; border-radius: 0; flex-shrink: 0; }
+.sidebar .side-link p { font-size: 14px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar hr { border: 0; height: 1px; background: #383838; margin: 16px 0; }
+.sidebar h3 { font-size: 15px; color: #f1f1f1; margin: 12px 8px; }
+.sidebar .subscribed-list > p { color: #aaa; font-size: 13px; line-height: 1.5; margin: 12px 8px; }
+.channel-initial { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #345c79; flex-shrink: 0; }
+.sidebar.small-sidebar { width: 64px; padding-inline: 8px; }
+.small-sidebar .side-link p, .small-sidebar h3, .small-sidebar .subscribed-list > p { display: none; }
+.sidebar-backdrop { position: fixed; inset: 64px 0 0; width: 100%; border: 0; background: rgba(0,0,0,.65); z-index: 105; cursor: pointer; }
+.sidebar.drawer-sidebar { transform: translateX(-100%); visibility: hidden; }
+.sidebar.drawer-sidebar.mobile-sidebar-open { transform: translateX(0); visibility: visible; width: min(280px, 85vw); }
+.sidebar.mobile-sidebar-open .side-link p, .sidebar.mobile-sidebar-open h3, .sidebar.mobile-sidebar-open .subscribed-list > p { display: block; }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); visibility: hidden; width: min(280px, 85vw); }
+  .sidebar.mobile-sidebar-open { width: min(280px, 85vw); transform: translateX(0); visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+.sidebar { background: #0f0f0f; }

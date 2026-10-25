@@ -1,0 +1,589 @@
+/* =========================================================
+   YouTube Clone - Authentication Styles (Dark / Light Theme)
+   ========================================================= */
+
+:root {
+  --yt-bg: #0f0f0f;
+  --yt-card-bg: #1f1f1f;
+  --yt-card-border: #333333;
+  --yt-input-bg: #121212;
+  --yt-input-border: #3f3f3f;
+  --yt-input-focus: #3ea6ff;
+  --yt-text-primary: #f1f1f1;
+  --yt-text-secondary: #aaaaaa;
+  --yt-text-muted: #717171;
+  --yt-red: #cc0000;
+  --yt-red-hover: #ff0000;
+  --yt-blue: #3ea6ff;
+  --yt-blue-hover: #65b8ff;
+  --yt-error: #ff4e45;
+  --yt-error-bg: rgba(255, 78, 69, 0.12);
+  --yt-success: #2ba640;
+  --yt-success-bg: rgba(43, 166, 64, 0.15);
+  --yt-divider: #272727;
+}
+
+.auth-page-wrapper {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--yt-bg);
+  padding: 30px 16px;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  color: var(--yt-text-primary);
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--yt-card-bg);
+  border: 1px solid var(--yt-card-border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card.signup-card {
+  max-width: 500px;
+}
+
+/* Header & Brand */
+.auth-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.auth-yt-icon {
+  color: var(--yt-red);
+  font-size: 38px !important;
+}
+
+.auth-yt-brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.auth-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 6px 0 4px 0;
+  color: var(--yt-text-primary);
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--yt-text-secondary);
+  margin: 0;
+}
+
+/* Banner Alert */
+.auth-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.auth-alert.error {
+  background-color: var(--yt-error-bg);
+  border: 1px solid var(--yt-error);
+  color: var(--yt-error);
+}
+
+.auth-alert.success {
+  background-color: var(--yt-success-bg);
+  border: 1px solid var(--yt-success);
+  color: #5bd470;
+}
+
+/* Form Styles */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--yt-text-secondary);
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  background-color: var(--yt-input-bg);
+  color: var(--yt-text-primary);
+  border: 1px solid var(--yt-input-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: var(--yt-input-focus);
+  box-shadow: 0 0 0 1px var(--yt-input-focus);
+}
+
+.input-field.input-error {
+  border-color: var(--yt-error);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--yt-text-secondary);
+  cursor: pointer;
+  font-size: 12.5px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.password-toggle-btn:hover {
+  color: var(--yt-text-primary);
+}
+
+.field-error-msg {
+  font-size: 12px;
+  color: var(--yt-error);
+  margin-top: 2px;
+}
+
+/* Avatar Selection Section in Signup */
+.avatar-section {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--yt-card-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar-section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--yt-text-secondary);
+  margin: 0;
+}
+
+.avatar-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-preview-img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--yt-red);
+  background-color: #272727;
+  flex-shrink: 0;
+}
+
+.avatar-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avatar-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #272727;
+  color: var(--yt-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid #3f3f3f;
+  transition: background 0.2s;
+  width: fit-content;
+}
+
+.avatar-file-label:hover {
+  background-color: #383838;
+}
+
+.avatar-file-input {
+  display: none;
+}
+
+.avatar-presets-title {
+  font-size: 11.5px;
+  color: var(--yt-text-muted);
+  margin: 0;
+}
+
+.avatar-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.avatar-preset-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.avatar-preset-btn:hover {
+  transform: scale(1.1);
+}
+
+.avatar-preset-btn.active {
+  border-color: var(--yt-blue);
+  box-shadow: 0 0 0 1px var(--yt-blue);
+}
+
+.avatar-preset-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Primary Action Buttons */
+.auth-submit-btn {
+  background-color: var(--yt-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background-color: var(--yt-red-hover);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 18px 0;
+  color: var(--yt-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--yt-divider);
+}
+
+.auth-divider::before {
+  margin-right: 12px;
+}
+
+.auth-divider::after {
+  margin-left: 12px;
+}
+
+/* Google Sign-in Button */
+.google-signin-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #ffffff;
+  color: #3c4043;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Roboto", "Google Sans", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.google-signin-btn:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+}
+
+.google-signin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.google-icon-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Demo Credentials Button */
+.demo-login-box {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.demo-autofill-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--yt-card-border);
+  color: var(--yt-blue);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.demo-autofill-btn:hover {
+  background-color: rgba(62, 166, 255, 0.12);
+  border-color: var(--yt-blue);
+}
+
+/* Auth Footer Toggle */
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--yt-text-secondary);
+}
+
+.auth-footer-link {
+  color: var(--yt-blue);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.auth-footer-link:hover {
+  text-decoration: underline;
+  color: var(--yt-blue-hover);
+}
+
+/* Spinner */
+.auth-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: auth-spin 0.8s linear infinite;
+}
+
+.auth-spinner.dark {
+  border-color: rgba(0, 0, 0, 0.2);
+  border-top-color: #3c4043;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Google Account Chooser Modal (Popup simulation) */
+.google-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+  padding: 16px;
+}
+
+.google-modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  color: #202124;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  padding: 24px;
+  font-family: "Google Sans", "Roboto", sans-serif;
+  box-sizing: border-box;
+  animation: modal-pop 0.2s ease-out;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.google-modal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.google-modal-header h3 {
+  font-size: 18px;
+  margin: 10px 0 4px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.google-modal-header p {
+  font-size: 13px;
+  color: #5f6368;
+  margin: 0;
+}
+
+.google-accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.google-account-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-align: left;
+  width: 100%;
+}
+
+.google-account-item:hover {
+  background: #f1f3f4;
+  border-color: #dadce0;
+}
+
+.google-acc-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.google-acc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.google-acc-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.google-acc-email {
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.google-modal-cancel {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: #5f6368;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.google-modal-cancel:hover {
+  background: #f8f9fa;
+  color: #202124;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 26px 20px;
+    border-radius: 12px;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+}
+
+.account-password { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--yt-divider); }
+.account-password h2 { font-size: 20px; margin-bottom: 12px; }
+.account-password p, .password-help { color: var(--yt-text-secondary); font-size: 14px; line-height: 1.5; }

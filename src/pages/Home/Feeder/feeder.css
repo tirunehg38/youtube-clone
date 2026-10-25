@@ -1,0 +1,91 @@
+/* Feed container - grid layout */
+.feeder-container {
+  display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));  gap: 20px;                                     /* spacing between cards */
+  justify-content: start;                         /* align left */
+  margin: 20px;
+  width: 100%;
+}
+
+/* Individual card styling */
+.card {
+  width: 100%;
+  background-color: black;
+  color: gray;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Card title */
+.card h1 {
+  font-size: 0.9rem;
+  margin: 8px 0 4px 0;
+  font-family: "Roboto","Arial",sans-serif;
+  color: rgb(210, 203, 203);
+  line-height: 1.2;
+  display: -webkit-box;
+   -webkit-line-clamp: 2;       /* max 2 lines like YouTube */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+    font-weight: 300;
+  text-overflow: ellipsis;
+text-transform: capitalize;
+
+  
+}
+
+/* Card subtitle */
+.card h3 {
+  margin: 2px 0;
+  color: var(--yt-spec-text-primary);     /* YouTube text color */
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 0.7rem;                      /* ~16px */
+  font-weight: 300;
+  text-overflow: ellipsis;
+  font-family: "Roboto","Arial",sans-serif;
+   white-space: normal;
+
+  
+}
+
+/* Card info / views */
+.card p {
+  color: white;
+    font-size: 0.7rem;  
+    font-family: "Roboto","Arial",sans-serif;                    /* ~16px */
+
+}
+
+/* Optional responsive tweaks */
+@media (max-width: 900px) {
+  .feeder-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-left: 0;
+    padding: 0 10px;
+  }
+
+  .card {
+    width: 100%;           /* 🔥 let grid control width */
+    max-width: 100%;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;          /* 🔥 keeps aspect ratio */
+    aspect-ratio: 16 / 9;  /* YouTube-style thumbnails */
+    object-fit: cover;
+  }
+}
+

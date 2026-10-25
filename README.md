@@ -1,4 +1,14 @@
-# Getting Started with Create React App
+# YouTube Clone
+
+The existing React frontend now connects to the Express authentication API with
+SQLite, bcrypt password hashing, and persistent HttpOnly cookie sessions.
+
+See [backend/README.md](backend/README.md) for installation, environment and
+database configuration, API details, and registration/login/logout testing.
+Start the API with `cd backend && npm ci && npm run dev`, then run `npm start`
+from the project root. Configure the two `.env` files as described in that guide.
+
+## Create React App scripts
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

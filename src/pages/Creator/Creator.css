@@ -1,0 +1,41 @@
+.creator-page { width: 100%; max-width: 1020px; margin: 0 auto; padding: 32px 24px; color: #f1f1f1; }
+.creator-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.creator-page h1 { font-size: 28px; font-weight: 600; }
+.creator-heading a { color: #3ea6ff; font-size: 14px; }
+.creator-eyebrow { font-size: 11px; letter-spacing: 1.5px; color: #aaa; margin-bottom: 8px; }
+.creator-subtitle { color: #aaa; margin: 12px 0 28px; }
+.upload-card { border: 1px solid #333; border-radius: 16px; background: #181818; padding: 24px; }
+.upload-drop { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 20px; border: 1px dashed #555; border-radius: 12px; background: #121212; text-align: center; }
+.upload-symbol { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 50%; background: #292929; color: #aaa; }
+.upload-symbol .MuiSvgIcon-root { font-size: 48px; }
+.upload-drop h2 { font-size: 18px; font-weight: 500; }
+.upload-drop p { color: #aaa; font-size: 13px; }
+.upload-drop video { max-width: 100%; width: 520px; max-height: 300px; border-radius: 8px; background: #000; }
+.selected-file { overflow-wrap: anywhere; max-width: 100%; }
+.creator-primary, .creator-secondary { padding: 10px 18px; min-height: 40px; border-radius: 24px; border: 0; cursor: pointer; font-size: 14px; font-weight: 600; }
+.creator-primary { background: #3ea6ff; color: #0f0f0f; }
+.creator-secondary { background: #303030; color: #f1f1f1; }
+.creator-primary:disabled, .creator-secondary:disabled { opacity: .5; cursor: default; }
+.upload-fields { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.upload-fields label { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.upload-fields label span { color: #aaa; font-size: 12px; }
+.upload-fields input, .upload-fields textarea { width: 100%; padding: 14px; border: 1px solid #555; background: #121212; border-radius: 8px; color: #f1f1f1; font-size: 16px; }
+.upload-fields textarea { min-height: 120px; resize: vertical; }
+.upload-fields input:focus, .upload-fields textarea:focus { outline: 1px solid #3ea6ff; }
+.creator-hint { color: #aaa; font-size: 13px; line-height: 1.5; }
+.upload-footer { display: flex; align-items: center; justify-content: flex-end; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #333; font-size: 14px; }
+.upload-progress { margin-top: 24px; }
+.upload-progress progress { width: 100%; accent-color: #3ea6ff; }
+.upload-progress p { color: #aaa; font-size: 13px; margin-top: 8px; }
+.creator-error { background: #442522; color: #ffb4ab; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+.community-feed { margin-bottom: 28px; color: #f1f1f1; }
+.community-feed > h2 { font-size: 20px; margin: 12px 0 20px; }
+.community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px 16px; }
+.community-thumbnail { aspect-ratio: 16/9; border-radius: 12px; background: linear-gradient(135deg, #263342, #202020); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 20px; overflow: hidden; }
+.community-thumbnail .MuiSvgIcon-root { font-size: 40px; color: #f1f1f1; }
+.community-thumbnail span { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.community-card-info { display: flex; gap: 12px; margin-top: 12px; }
+.community-card-info > div { min-width: 0; }
+.community-card-info h3 { font-size: 15px; line-height: 1.4; color: #f1f1f1; margin: 0 0 6px; overflow-wrap: anywhere; }
+.community-card-info p { color: #aaa; font-size: 12px; line-height: 1.6; }
+@media (max-width: 600px) { .creator-page { padding: 24px 12px; } .creator-page h1 { font-size: 24px; } .upload-card { padding: 16px; } .upload-drop { padding: 24px 12px; } .creator-heading { flex-wrap: wrap; } }
